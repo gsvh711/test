@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeInsure - Your Trusted Insurance Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 4rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature p {
+            color: #666;
+        }
+
+        .signup-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .signup-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .signup-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .signup-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .signup-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .signup-form button {
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .signup-form button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.1);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .content-section {
+                padding: 2rem;
+            }
+            
+            .signup-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .signup-form input,
+            .signup-form button {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">WeInsure</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Welcome to WeInsure</h1>
+            <p>Your trusted partner in comprehensive insurance solutions. We protect what matters most to you with personalized coverage plans designed for your peace of mind.</p>
+        </section>
+
+        <section class="content-section">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem; color: #333;">Why Choose WeInsure?</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem; color: #666; max-width: 800px; margin-left: auto; margin-right: auto;">
+                At WeInsure, we understand that every individual and business has unique insurance needs. With over 25 years of experience in the industry, 
+                we've built a reputation for providing reliable, affordable, and comprehensive insurance solutions that adapt to your changing life circumstances.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Comprehensive Coverage</h3>
+                    <p>From auto and home to life and business insurance, we offer complete protection packages tailored to your specific needs.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Competitive Rates</h3>
+                    <p>Get the best value for your money with our competitive pricing and flexible payment options that fit your budget.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤝</div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated customer service team is available around the clock to assist you with claims, questions, and policy changes.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Quick Claims</h3>
+                    <p>Experience fast and hassle-free claim processing with our streamlined digital platform and experienced adjusters.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <h3>Digital Convenience</h3>
+                    <p>Manage your policies, file claims, and access important documents anytime through our user-friendly mobile app.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Personalized Service</h3>
+                    <p>Work with experienced agents who take the time to understand your needs and recommend the right coverage for you.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="signup-section">
+            <h2>Get Your Free Quote Today</h2>
+            <p>Join thousands of satisfied customers who trust WeInsure for their insurance needs. Enter your email below to receive a personalized quote and exclusive offers.</p>
+            <form class="signup-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Get Free Quote</button>
+            </form>
+        </section>
+
+        <section class="content-section">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #333;">Our Insurance Services</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="padding: 1.5rem; border-left: 4px solid #667eea;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Auto Insurance</h3>
+                    <p>Comprehensive vehicle protection with liability, collision, and comprehensive coverage options.</p>
+                </div>
+                <div style="padding: 1.5rem; border-left: 4px solid #667eea;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Home Insurance</h3>
+                    <p>Protect your home and belongings with our comprehensive homeowners insurance policies.</p>
+                </div>
+                <div style="padding: 1.5rem; border-left: 4px solid #667eea;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Life Insurance</h3>
+                    <p>Secure your family's financial future with term life and whole life insurance options.</p>
+                </div>
+                <div style="padding: 1.5rem; border-left: 4px solid #667eea;">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Business Insurance</h3>
+                    <p>Comprehensive business protection including general liability, property, and workers' compensation.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 WeInsure. All rights reserved. | Licensed Insurance Provider | Your Peace of Mind, Our Priority</p>
+        </div>
+    </footer>
+</body>
+</html>
